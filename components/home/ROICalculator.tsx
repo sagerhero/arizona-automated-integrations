@@ -3,41 +3,43 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionWrapper from "@/components/ui/SectionWrapper";
+import Button from "@/components/ui/Button";
+import { CALENDLY_URL } from "@/lib/constants";
 
 export default function ROICalculator() {
   const [socialHours, setSocialHours] = useState(5);
   const [leadsPerMonth, setLeadsPerMonth] = useState(20);
   const [hourlyRate, setHourlyRate] = useState(50);
-  const [showResults, setShowResults] = useState(false);
 
-  const socialTimeSaved = socialHours * 0.8; // 80% time savings
-  const leadConversionImprovement = Math.round(leadsPerMonth * 0.25); // 25% more conversions
-  const monthlySavings = Math.round(socialTimeSaved * 4 * hourlyRate); // weekly savings * 4 weeks
-  const yearlyRevenue = Math.round(leadConversionImprovement * 12 * hourlyRate * 3); // rough estimate
+  const socialTimeSaved = socialHours * 0.8;
+  const leadConversionImprovement = Math.round(leadsPerMonth * 0.25);
+  const monthlySavings = Math.round(socialTimeSaved * 4 * hourlyRate);
+  const yearlyRevenue = Math.round(leadConversionImprovement * 12 * hourlyRate * 3);
+  const totalHoursSaved = Math.round(socialTimeSaved * 4);
+  const workDaysSaved = (totalHoursSaved / 8).toFixed(1);
 
   return (
     <SectionWrapper>
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-heading font-extrabold mb-4">
+          <h2 className="text-3xl sm:text-4xl font-heading font-black mb-4">
             See What Automation Could{" "}
             <span className="text-primary-orange">Save You</span>
           </h2>
-          <p className="text-foreground-muted text-lg">
-            Play around with the sliders below to get a rough idea of how much
-            time and money automation could put back in your pocket. These are
-            conservative estimates based on what our clients typically see.
+          <p className="text-foreground-muted text-lg max-w-2xl mx-auto">
+            Drag the sliders and watch the numbers update in real-time. These
+            are conservative estimates based on what our clients typically see.
           </p>
         </div>
 
-        <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8">
-          <div className="grid md:grid-cols-2 gap-8">
+        <div className="bg-card-bg border border-card-border rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div className="grid lg:grid-cols-2 gap-10">
             {/* Inputs */}
             <div className="space-y-8">
               <div>
-                <label className="block font-heading font-bold text-sm mb-3">
-                  Hours spent on social media per week:{" "}
-                  <span className="text-primary-orange">{socialHours} hours</span>
+                <label className="flex justify-between items-center font-heading font-bold text-sm mb-3">
+                  <span>Hours on social media per week</span>
+                  <span className="text-primary-orange text-lg">{socialHours} hrs</span>
                 </label>
                 <input
                   type="range"
@@ -45,19 +47,19 @@ export default function ROICalculator() {
                   max="20"
                   value={socialHours}
                   onChange={(e) => setSocialHours(Number(e.target.value))}
-                  className="w-full accent-primary-orange cursor-pointer"
+                  className="w-full"
                   aria-label="Hours spent on social media per week"
                 />
                 <div className="flex justify-between text-xs text-foreground-muted mt-1">
-                  <span>1 hour</span>
-                  <span>20 hours</span>
+                  <span>1 hr</span>
+                  <span>20 hrs</span>
                 </div>
               </div>
 
               <div>
-                <label className="block font-heading font-bold text-sm mb-3">
-                  Leads per month:{" "}
-                  <span className="text-primary-orange">{leadsPerMonth}</span>
+                <label className="flex justify-between items-center font-heading font-bold text-sm mb-3">
+                  <span>Leads per month</span>
+                  <span className="text-primary-orange text-lg">{leadsPerMonth}</span>
                 </label>
                 <input
                   type="range"
@@ -65,19 +67,19 @@ export default function ROICalculator() {
                   max="100"
                   value={leadsPerMonth}
                   onChange={(e) => setLeadsPerMonth(Number(e.target.value))}
-                  className="w-full accent-primary-orange cursor-pointer"
+                  className="w-full"
                   aria-label="Number of leads per month"
                 />
                 <div className="flex justify-between text-xs text-foreground-muted mt-1">
-                  <span>5 leads</span>
-                  <span>100 leads</span>
+                  <span>5</span>
+                  <span>100</span>
                 </div>
               </div>
 
               <div>
-                <label className="block font-heading font-bold text-sm mb-3">
-                  Your hourly rate (or value of your time):{" "}
-                  <span className="text-primary-orange">${hourlyRate}/hr</span>
+                <label className="flex justify-between items-center font-heading font-bold text-sm mb-3">
+                  <span>Value of your time</span>
+                  <span className="text-primary-orange text-lg">${hourlyRate}/hr</span>
                 </label>
                 <input
                   type="range"
@@ -86,7 +88,7 @@ export default function ROICalculator() {
                   step="5"
                   value={hourlyRate}
                   onChange={(e) => setHourlyRate(Number(e.target.value))}
-                  className="w-full accent-primary-orange cursor-pointer"
+                  className="w-full"
                   aria-label="Your hourly rate"
                 />
                 <div className="flex justify-between text-xs text-foreground-muted mt-1">
@@ -94,70 +96,66 @@ export default function ROICalculator() {
                   <span>$200/hr</span>
                 </div>
               </div>
-
-              <button
-                onClick={() => setShowResults(true)}
-                className="w-full py-3 bg-primary-orange text-white font-heading font-bold rounded-xl hover:bg-primary-orange-dark transition-colors shadow-lg shadow-primary-orange/25 cursor-pointer"
-              >
-                Calculate My Savings
-              </button>
             </div>
 
-            {/* Results */}
-            <div className="flex items-center">
-              {showResults ? (
-                <motion.div
-                  className="w-full space-y-6"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="bg-primary-orange/10 rounded-2xl p-6 text-center">
-                    <p className="text-sm text-foreground-muted mb-1">
-                      Estimated monthly time savings
-                    </p>
-                    <p className="text-4xl font-heading font-extrabold text-primary-orange">
-                      {Math.round(socialTimeSaved * 4)} hours
-                    </p>
-                    <p className="text-sm text-foreground-muted mt-1">
-                      That&apos;s about {Math.round((socialTimeSaved * 4) / 8)} full work days every month
-                    </p>
-                  </div>
+            {/* Live Results */}
+            <div className="space-y-4">
+              <motion.div
+                className="bg-gradient-to-br from-primary-orange/10 to-primary-orange/5 rounded-2xl p-6 border border-primary-orange/10"
+                key={`time-${totalHoursSaved}`}
+                initial={{ scale: 0.98 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.2 }}
+              >
+                <p className="text-sm text-foreground-muted mb-1 font-semibold">Monthly time savings</p>
+                <p className="text-4xl font-heading font-black text-primary-orange">
+                  {totalHoursSaved} hours
+                </p>
+                <p className="text-sm text-foreground-muted mt-1">
+                  That&apos;s about <strong>{workDaysSaved} full work days</strong> every month
+                </p>
+              </motion.div>
 
-                  <div className="bg-accent-blue/10 rounded-2xl p-6 text-center">
-                    <p className="text-sm text-foreground-muted mb-1">
-                      Estimated monthly dollar savings
-                    </p>
-                    <p className="text-4xl font-heading font-extrabold text-accent-blue">
-                      ${monthlySavings.toLocaleString()}
-                    </p>
-                    <p className="text-sm text-foreground-muted mt-1">
-                      Based on the value of your reclaimed time
-                    </p>
-                  </div>
+              <motion.div
+                className="bg-gradient-to-br from-accent-blue/10 to-accent-blue/5 rounded-2xl p-6 border border-accent-blue/10"
+                key={`money-${monthlySavings}`}
+                initial={{ scale: 0.98 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.2 }}
+              >
+                <p className="text-sm text-foreground-muted mb-1 font-semibold">Monthly dollar savings</p>
+                <p className="text-4xl font-heading font-black text-accent-blue">
+                  ${monthlySavings.toLocaleString()}
+                </p>
+                <p className="text-sm text-foreground-muted mt-1">
+                  Based on the value of your reclaimed time
+                </p>
+              </motion.div>
 
-                  <div className="bg-card-bg border border-card-border rounded-2xl p-6 text-center">
-                    <p className="text-sm text-foreground-muted mb-1">
-                      Potential additional yearly revenue from better lead conversion
-                    </p>
-                    <p className="text-3xl font-heading font-extrabold text-foreground">
-                      ${yearlyRevenue.toLocaleString()}
-                    </p>
-                    <p className="text-sm text-foreground-muted mt-1">
-                      From converting {leadConversionImprovement} more leads/month
-                    </p>
-                  </div>
-                </motion.div>
-              ) : (
-                <div className="w-full text-center text-foreground-muted">
-                  <svg className="w-16 h-16 mx-auto mb-4 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                  <p className="text-sm">
-                    Adjust the sliders and hit &quot;Calculate&quot; to see your estimated savings
-                  </p>
-                </div>
-              )}
+              <motion.div
+                className="bg-card-bg border border-card-border rounded-2xl p-6"
+                key={`revenue-${yearlyRevenue}`}
+                initial={{ scale: 0.98 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.2 }}
+              >
+                <p className="text-sm text-foreground-muted mb-1 font-semibold">Potential added yearly revenue</p>
+                <p className="text-3xl font-heading font-black text-foreground">
+                  ${yearlyRevenue.toLocaleString()}
+                </p>
+                <p className="text-sm text-foreground-muted mt-1">
+                  From converting {leadConversionImprovement} more leads/month
+                </p>
+              </motion.div>
+
+              <div className="pt-2 text-center">
+                <p className="text-sm text-foreground-muted mb-3">
+                  Want to see exactly how much YOUR business could save?
+                </p>
+                <Button href={CALENDLY_URL} size="sm" arrow>
+                  Book a Free Consultation
+                </Button>
+              </div>
             </div>
           </div>
         </div>
