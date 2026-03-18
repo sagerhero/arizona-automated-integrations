@@ -28,9 +28,6 @@ export default function StickyCTA() {
           className="inline-flex items-center gap-2 px-5 py-2 bg-primary-orange text-white font-heading font-bold text-sm rounded-xl hover:bg-primary-orange-dark transition-colors"
         >
           Get a Free Consultation
-          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
         </a>
         <button
           onClick={() => setDismissed(true)}

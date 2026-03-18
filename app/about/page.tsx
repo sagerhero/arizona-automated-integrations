@@ -14,13 +14,6 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-background grain-overlay relative">
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <motion.span
-            className="inline-block px-5 py-2 rounded-full bg-primary-orange/10 text-primary-orange font-heading font-bold text-sm mb-6 border border-primary-orange/20"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            Our Story
-          </motion.span>
           <motion.h1
             className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black mb-6"
             initial={{ opacity: 0, y: 20 }}
@@ -95,20 +88,25 @@ export default function AboutPage() {
             These aren&apos;t just words on a wall. They&apos;re the principles that guide every decision we make.
           </p>
         </div>
-        <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
           {VALUES.map((value, index) => (
             <motion.div
               key={value.title}
-              className="bg-card-bg border border-card-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-card-bg border border-card-border rounded-xl p-5 hover:-translate-y-0.5 transition-all duration-200"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <h3 className="font-heading font-bold text-lg mb-2 text-primary-orange">
-                {value.title}
-              </h3>
-              <p className="text-foreground-muted text-sm leading-relaxed">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="w-8 h-8 rounded-lg bg-primary-orange/10 text-primary-orange flex items-center justify-center font-heading font-bold text-xs">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-heading font-bold text-lg">
+                  {value.title}
+                </h3>
+              </div>
+              <p className="text-foreground-muted text-sm leading-relaxed pl-11">
                 {value.description}
               </p>
             </motion.div>
@@ -131,25 +129,29 @@ export default function AboutPage() {
           {TEAM_MEMBERS.map((member, index) => (
             <motion.div
               key={member.name}
-              className="group bg-card-bg border border-card-border rounded-2xl p-6 text-center shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="group bg-card-bg border border-card-border rounded-2xl overflow-hidden hover:-translate-y-1 transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              {/* Avatar — geometric style */}
-              <div className={`w-24 h-24 rounded-2xl bg-gradient-to-br ${avatarColors[index % avatarColors.length]} mx-auto mb-4 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform`}>
-                <span className="text-3xl font-heading font-black text-white">
-                  {member.name.split(" ").map((n) => n[0]).join("")}
-                </span>
+              {/* Avatar banner */}
+              <div className={`h-20 bg-gradient-to-br ${avatarColors[index % avatarColors.length]} relative`}>
+                <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-card-bg border-4 border-card-bg flex items-center justify-center shadow-md">
+                  <span className={`text-xl font-heading font-black bg-gradient-to-br ${avatarColors[index % avatarColors.length]} bg-clip-text text-transparent`}>
+                    {member.name.split(" ").map((n) => n[0]).join("")}
+                  </span>
+                </div>
               </div>
-              <h3 className="font-heading font-bold text-lg">{member.name}</h3>
-              <p className="text-primary-orange text-sm font-semibold mb-3">
-                {member.role}
-              </p>
-              <p className="text-foreground-muted text-sm leading-relaxed">
-                {member.bio}
-              </p>
+              <div className="pt-12 pb-6 px-6 text-center">
+                <h3 className="font-heading font-bold text-lg">{member.name}</h3>
+                <p className="text-accent-blue text-sm font-semibold mb-3">
+                  {member.role}
+                </p>
+                <p className="text-foreground-muted text-sm leading-relaxed">
+                  {member.bio}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -166,7 +168,7 @@ export default function AboutPage() {
             business work smarter. No pressure, no sales pitch — just an honest
             conversation about your needs.
           </p>
-          <Button href={CALENDLY_URL} size="lg" arrow>
+          <Button href={CALENDLY_URL} size="lg" variant="secondary">
             Book a Free Consultation
           </Button>
         </div>

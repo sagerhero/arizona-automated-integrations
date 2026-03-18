@@ -152,7 +152,7 @@ export default function ROICalculator() {
                 <p className="text-sm text-foreground-muted mb-3">
                   Want to see exactly how much YOUR business could save?
                 </p>
-                <Button href={CALENDLY_URL} size="sm" arrow>
+                <Button href={CALENDLY_URL} size="sm" variant="secondary">
                   Book a Free Consultation
                 </Button>
               </div>

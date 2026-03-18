@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -18,22 +19,6 @@
   --warm-glow: rgba(249,115,22,0.05);
 }
 
-.dark {
-  --background: #0F172A;
-  --background-secondary: #1E293B;
-  --foreground: #F1F5F9;
-  --foreground-muted: #94A3B8;
-  --primary-orange: #FB923C;
-  --primary-orange-light: #FDBA74;
-  --primary-orange-dark: #EA580C;
-  --accent-blue: #60A5FA;
-  --accent-blue-light: #93C5FD;
-  --card-bg: #1E293B;
-  --card-border: rgba(255,255,255,0.08);
-  --input-bg: #334155;
-  --input-border: #475569;
-  --warm-glow: rgba(249,115,22,0.08);
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -50,7 +35,7 @@
   --color-input-bg: var(--input-bg);
   --color-input-border: var(--input-border);
   --color-warm-glow: var(--warm-glow);
-  --font-heading: 'Nunito', sans-serif;
+  --font-heading: 'General Sans', sans-serif;
   --font-body: 'Inter', sans-serif;
 }
 

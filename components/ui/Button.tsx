@@ -34,7 +34,7 @@ export default function Button({
     secondary:
       "bg-gradient-to-r from-accent-blue to-accent-blue-light text-white shadow-lg shadow-accent-blue/25 hover:shadow-xl hover:shadow-accent-blue/40",
     outline:
-      "border-2 border-primary-orange text-primary-orange hover:bg-primary-orange hover:text-white",
+      "border-2 border-accent-blue text-accent-blue hover:bg-accent-blue hover:text-white",
   };
 
   const sizes = {

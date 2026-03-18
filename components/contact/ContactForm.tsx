@@ -172,7 +172,7 @@ export default function ContactForm() {
         />
       </div>
 
-      <Button type="submit" className="w-full" disabled={loading} arrow>
+      <Button type="submit" className="w-full" disabled={loading}>
         {loading ? "Sending..." : "Send Message"}
       </Button>
     </form>

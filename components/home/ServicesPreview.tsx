@@ -6,7 +6,7 @@ import SectionWrapper from "@/components/ui/SectionWrapper";
 import { SERVICES } from "@/lib/constants";
 
 function ServiceIcon({ type }: { type: string }) {
-  const iconClass = "w-10 h-10 text-primary-orange";
+  const iconClass = "w-7 h-7";
   switch (type) {
     case "social":
       return (
@@ -54,25 +54,19 @@ export default function ServicesPreview() {
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             <Link href={`/services#${service.id}`}>
-              <div className="group relative bg-card-bg border border-card-border rounded-2xl p-8 h-full shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_32px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.08),0_16px_48px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-300 overflow-hidden">
-                {/* Hover accent line */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-orange to-primary-orange-light scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
-                <div className="mb-5 p-3 bg-primary-orange/10 rounded-2xl w-fit group-hover:bg-primary-orange/20 transition-colors">
+              <div className="group relative bg-card-bg rounded-2xl p-8 h-full hover:-translate-y-1 transition-all duration-300 overflow-hidden border-l-4 border-l-primary-orange border border-card-border">
+                <div className="mb-5 w-12 h-12 rounded-xl bg-primary-orange/10 flex items-center justify-center group-hover:bg-primary-orange group-hover:text-white transition-colors text-primary-orange">
                   <ServiceIcon type={service.icon} />
                 </div>
-                <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary-orange transition-colors">
+                <h3 className="text-xl font-heading font-bold mb-3">
                   {service.title}
                 </h3>
-                <p className="text-foreground-muted leading-relaxed text-sm">
+                <p className="text-foreground-muted leading-relaxed text-sm mb-5">
                   {service.shortDescription}
                 </p>
-                <div className="mt-5 inline-flex items-center text-primary-orange font-heading font-bold text-sm group-hover:gap-3 gap-2 transition-all">
+                <span className="text-accent-blue font-heading font-semibold text-sm border-b border-accent-blue/30 pb-0.5 group-hover:border-accent-blue transition-colors">
                   Learn more
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </div>
+                </span>
               </div>
             </Link>
           </motion.div>

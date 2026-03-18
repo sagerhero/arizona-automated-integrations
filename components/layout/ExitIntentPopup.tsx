@@ -12,31 +12,18 @@ export default function ExitIntentPopup() {
     const shown = sessionStorage.getItem("exit-popup-shown");
     if (shown) return;
 
-    let timer: NodeJS.Timeout;
-
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 5) {
+      if (e.clientY <= 0 && e.relatedTarget === null) {
         setVisible(true);
         sessionStorage.setItem("exit-popup-shown", "true");
-        document.removeEventListener("mouseout", handleMouseLeave);
-        clearTimeout(timer);
+        document.removeEventListener("mouseleave", handleMouseLeave);
       }
     };
 
-    // Also show after 45 seconds as fallback
-    timer = setTimeout(() => {
-      if (!sessionStorage.getItem("exit-popup-shown")) {
-        setVisible(true);
-        sessionStorage.setItem("exit-popup-shown", "true");
-        document.removeEventListener("mouseout", handleMouseLeave);
-      }
-    }, 45000);
-
-    document.addEventListener("mouseout", handleMouseLeave);
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
-      document.removeEventListener("mouseout", handleMouseLeave);
-      clearTimeout(timer);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
   }, []);
 

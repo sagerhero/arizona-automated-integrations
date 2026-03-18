@@ -9,9 +9,9 @@ const rotatingWords = [
   "Social Media",
   "Lead Follow-ups",
   "Email Campaigns",
-  "Customer Outreach",
-  "Appointment Reminders",
-  "Invoice Processing",
+  "Outreach",
+  "Reminders",
+  "Invoicing",
 ];
 
 export default function Hero() {
@@ -70,39 +70,29 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="inline-block px-5 py-2 rounded-full bg-primary-orange/10 text-primary-orange font-heading font-bold text-sm mb-8 border border-primary-orange/20">
-            Built for Arizona Businesses
-          </span>
-        </motion.div>
-
-        <motion.h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-black leading-[1.1] mb-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          Stop Doing{" "}
-          <span className="relative inline-block">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={wordIndex}
-                className="inline-block text-primary-orange"
-                initial={{ y: 20, opacity: 0, rotateX: -40 }}
-                animate={{ y: 0, opacity: 1, rotateX: 0 }}
-                exit={{ y: -20, opacity: 0, rotateX: 40 }}
-                transition={{ duration: 0.35 }}
-              >
-                {rotatingWords[wordIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
-          <br />
-          By Hand
-        </motion.h1>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold leading-[1.1] mb-4">
+            <span className="block">Stop Doing</span>
+            <span className="block relative h-[1.2em] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={wordIndex}
+                  className="absolute inset-x-0 text-primary-orange"
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  {rotatingWords[wordIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            <span className="block">By Hand</span>
+          </h1>
+        </motion.div>
 
         <motion.p
           className="text-lg sm:text-xl text-foreground-muted max-w-2xl mx-auto mb-10 leading-relaxed"
@@ -121,11 +111,11 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <Button href={CALENDLY_URL} size="lg" arrow>
+          <Button href={CALENDLY_URL} size="lg">
             Get a Free Consultation
           </Button>
           <Button
-            variant="outline"
+            variant="secondary"
             size="lg"
             onClick={() => {
               document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
